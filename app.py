@@ -130,7 +130,7 @@ def wname(code):
 CSS = """
 <style>
 #MainMenu, footer {visibility: hidden;}
-[data-testid="stToolbar"] {visibility: hidden;}
+[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapseButton"] {visibility: visible !important;}
 header {background: transparent !important;}
 [data-testid="stSidebarCollapsedControl"] *, [data-testid="collapsedControl"] * {color: #14233f !important;}
 .stApp {background: linear-gradient(180deg, #f4f8ff 0%, #dbe8fb 100%); color: #14233f;}
