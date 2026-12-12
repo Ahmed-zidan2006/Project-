@@ -430,13 +430,5 @@ if "user" not in st.session_state:
     login_page()
 else:
     sidebar()
-    PAGE_FUNCS = {
-        "Dashboard": page_dashboard,
-        "Products": page_products,
-        "Stock": page_stock,
-        "Purchase orders": page_po,
-        "Suppliers": page_suppliers,
-        "Warehouses": page_warehouses,
-        "Audit log": page_audit,
-    }
-    PAGE_FUNCS[st.session_state.page]()
+        st.selectbox("Go to page", PAGES, key="page")
+{
