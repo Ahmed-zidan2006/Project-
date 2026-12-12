@@ -5,7 +5,8 @@ import os
 import hashlib
 from datetime import datetime
 
-st.set_page_config(page_title="Supply Chain & Inventory Management", layout="wide", page_icon="📦")
+st.set_page_config(page_title="Supply Chain & Inventory Management", layout="wide", page_icon="📦",
+                   initial_sidebar_state="expanded")
 
 DB_FILE = "scm_database.json"
 
@@ -128,7 +129,10 @@ def wname(code):
 # ---------------- Styling ----------------
 CSS = """
 <style>
-#MainMenu, footer, header {visibility: hidden;}
+#MainMenu, footer {visibility: hidden;}
+[data-testid="stToolbar"] {visibility: hidden;}
+header {background: transparent !important;}
+[data-testid="stSidebarCollapsedControl"] *, [data-testid="collapsedControl"] * {color: #14233f !important;}
 .stApp {background: linear-gradient(180deg, #f4f8ff 0%, #dbe8fb 100%); color: #14233f;}
 .block-container {padding-top: 2rem; max-width: 1100px;}
 h1, h2, h3, h4, p, label, span, div {color: #14233f;}
@@ -427,11 +431,4 @@ if "user" not in st.session_state:
 else:
     sidebar()
     {
-        "Dashboard": page_dashboard,
-        "Products": page_products,
-        "Stock": page_stock,
-        "Purchase orders": page_po,
-        "Suppliers": page_suppliers,
-        "Warehouses": page_warehouses,
-        "Audit log": page_audit,
-    }[st.session_state.page]()
+        "D
